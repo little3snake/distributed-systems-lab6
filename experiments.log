@@ -1,0 +1,25 @@
+1-success tx=b9aee833bf784ee089d642a988742dad NEW quantity=2 amount=20000
+1-success tx=b9aee833bf784ee089d642a988742dad BEFORE {"catalog": {"available": 10, "id": 1, "name": "Laptop", "price": 10000, "reserved": 0, "stock": 10}, "payment": {"available": 50000, "balance": 50000, "id": 1, "reserved": 0}}
+1-success tx=b9aee833bf784ee089d642a988742dad PREPARE catalog {"reason": "reserved", "state": {"available": 8, "id": 1, "name": "Laptop", "price": 10000, "reserved": 2, "stock": 10}, "transaction_id": "b9aee833bf784ee089d642a988742dad", "vote": "YES"}
+1-success tx=b9aee833bf784ee089d642a988742dad PREPARE payment {"reason": "reserved", "state": {"available": 30000, "balance": 50000, "id": 1, "reserved": 20000}, "transaction_id": "b9aee833bf784ee089d642a988742dad", "vote": "YES"}
+1-success tx=b9aee833bf784ee089d642a988742dad DECISION COMMIT order_status=COMMITTED HTTP=201
+1-success tx=b9aee833bf784ee089d642a988742dad ACK catalog {"decision": "COMMIT", "state": {"available": 8, "id": 1, "name": "Laptop", "price": 10000, "reserved": 0, "stock": 8}, "transaction_id": "b9aee833bf784ee089d642a988742dad"}
+1-success tx=b9aee833bf784ee089d642a988742dad ACK payment {"decision": "COMMIT", "state": {"available": 30000, "balance": 30000, "id": 1, "reserved": 0}, "transaction_id": "b9aee833bf784ee089d642a988742dad"}
+1-success tx=b9aee833bf784ee089d642a988742dad AFTER {"catalog": {"available": 8, "id": 1, "name": "Laptop", "price": 10000, "reserved": 0, "stock": 8}, "payment": {"available": 30000, "balance": 30000, "id": 1, "reserved": 0}}
+2-no-stock tx=85acaecfd9b940f9bd5dbe0accdc26e9 NEW quantity=20 amount=20000
+2-no-stock tx=85acaecfd9b940f9bd5dbe0accdc26e9 BEFORE {"catalog": {"available": 8, "id": 1, "name": "Laptop", "price": 10000, "reserved": 0, "stock": 8}, "payment": {"available": 30000, "balance": 30000, "id": 1, "reserved": 0}}
+2-no-stock tx=85acaecfd9b940f9bd5dbe0accdc26e9 PREPARE catalog {"reason": "insufficient stock", "state": {"available": 8, "id": 1, "name": "Laptop", "price": 10000, "reserved": 0, "stock": 8}, "transaction_id": "85acaecfd9b940f9bd5dbe0accdc26e9", "vote": "NO"}
+2-no-stock tx=85acaecfd9b940f9bd5dbe0accdc26e9 PREPARE payment {"reason": "reserved", "state": {"available": 10000, "balance": 30000, "id": 1, "reserved": 20000}, "transaction_id": "85acaecfd9b940f9bd5dbe0accdc26e9", "vote": "YES"}
+2-no-stock tx=85acaecfd9b940f9bd5dbe0accdc26e9 DECISION ABORT order_status=ABORTED HTTP=409
+2-no-stock tx=85acaecfd9b940f9bd5dbe0accdc26e9 ACK catalog {"decision": "ABORT", "state": null, "transaction_id": "85acaecfd9b940f9bd5dbe0accdc26e9"}
+2-no-stock tx=85acaecfd9b940f9bd5dbe0accdc26e9 ACK payment {"decision": "ABORT", "state": {"available": 30000, "balance": 30000, "id": 1, "reserved": 0}, "transaction_id": "85acaecfd9b940f9bd5dbe0accdc26e9"}
+2-no-stock tx=85acaecfd9b940f9bd5dbe0accdc26e9 AFTER {"catalog": {"available": 8, "id": 1, "name": "Laptop", "price": 10000, "reserved": 0, "stock": 8}, "payment": {"available": 30000, "balance": 30000, "id": 1, "reserved": 0}}
+3-no-money tx=373632241233462cae9a477302678e5c NEW quantity=1 amount=60000
+3-no-money tx=373632241233462cae9a477302678e5c BEFORE {"catalog": {"available": 8, "id": 1, "name": "Laptop", "price": 10000, "reserved": 0, "stock": 8}, "payment": {"available": 30000, "balance": 30000, "id": 1, "reserved": 0}}
+3-no-money tx=373632241233462cae9a477302678e5c PREPARE catalog {"reason": "reserved", "state": {"available": 7, "id": 1, "name": "Laptop", "price": 10000, "reserved": 1, "stock": 8}, "transaction_id": "373632241233462cae9a477302678e5c", "vote": "YES"}
+3-no-money tx=373632241233462cae9a477302678e5c PREPARE payment {"reason": "insufficient balance", "state": {"available": 30000, "balance": 30000, "id": 1, "reserved": 0}, "transaction_id": "373632241233462cae9a477302678e5c", "vote": "NO"}
+3-no-money tx=373632241233462cae9a477302678e5c DECISION ABORT order_status=ABORTED HTTP=409
+3-no-money tx=373632241233462cae9a477302678e5c ACK catalog {"decision": "ABORT", "state": {"available": 8, "id": 1, "name": "Laptop", "price": 10000, "reserved": 0, "stock": 8}, "transaction_id": "373632241233462cae9a477302678e5c"}
+3-no-money tx=373632241233462cae9a477302678e5c ACK payment {"decision": "ABORT", "state": null, "transaction_id": "373632241233462cae9a477302678e5c"}
+3-no-money tx=373632241233462cae9a477302678e5c AFTER {"catalog": {"available": 8, "id": 1, "name": "Laptop", "price": 10000, "reserved": 0, "stock": 8}, "payment": {"available": 30000, "balance": 30000, "id": 1, "reserved": 0}}
+PASS all three scenarios
